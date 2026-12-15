@@ -1,0 +1,44 @@
+# dsh-mcp-extras test run — 2026-12-15T18:28:32+08:00
+# node v24.22.3, npm 11.19.1, DSH checkout 0.3.0-rc.2
+
+
+> dsh-mcp-extras@0.1.0 test
+> node --test test/*.test.mjs
+
+✔ mounts in the real DSH tool runtime: tools, prompt section, prompts, subscriptions (1820.409097ms)
+ℹ DSH checkout under test: /home/yy/deepseek-harness (version 0.3.0-rc.2)
+✔ prompts, resources, pagination, and error paths work end-to-end (90.732355ms)
+✔ resource subscriptions refresh on notifications and stop after unsubscribe (419.108927ms)
+✔ servers without prompts or resource subscriptions report clean capability errors (102.508503ms)
+✔ stdio child environment drops ambient secrets and DSH_* but keeps explicit overrides (56.816588ms)
+✔ subscription limits, argument validation, and disposal are enforced (60.944466ms)
+✔ connection failures are reported cleanly and do not hang (21.948321ms)
+✔ empty server configuration registers no tools and logs a warning (0.612288ms)
+✔ unknown tool or disconnected operations surface bounded errors (3.36407ms)
+✔ connection loss marks subscriptions stale; the next call reconnects and resubscribe clears the retired record (128.554498ms)
+✔ stdio stderr bursts are drained without breaking the protocol (59.28343ms)
+✔ Streamable HTTP transport: prompts, resources, SSE subscriptions, unsubscribe, redirect guard (441.0361ms)
+✔ resolveConfig accepts stdio and HTTP servers and applies defaults (1.422341ms)
+✔ resolveConfig is idle with no servers and tolerates undefined config (0.107007ms)
+✔ resolveConfig rejects malformed configuration with named paths (0.729839ms)
+✔ resolveConfig allows cleartext HTTP only with explicit opt-in (0.127267ms)
+✔ scrubParentEnv follows DSH sensitive/DSH_ rules (0.187432ms)
+✔ buildChildEnv merges explicit overrides after the scrub (0.701859ms)
+✔ redactor replaces configured secrets longest-first and ignores short values (0.15911ms)
+✔ collectSecrets gathers stdio env and HTTP header values (0.121466ms)
+✔ describeError is bounded and redacted (0.19461ms)
+✔ clipText and projections keep binary payloads out of model output (0.441762ms)
+✔ projections enforce the text budget and mark truncation (0.118624ms)
+✔ projectPrompt and projectResource keep only safe public fields (0.180403ms)
+✔ renderers produce bounded, readable tool text (0.839587ms)
+✔ validateHttpUrl and assertRequestUrlAllowed enforce scheme, loopback, and credential rules (0.547151ms)
+✔ guardedFetch refuses redirects, non-loopback cleartext, and oversized bodies (37.769615ms)
+✔ McpExtrasError exposes a stable name, code, and cause (0.29205ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2070.043071

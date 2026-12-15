@@ -1,0 +1,89 @@
+
+> dsh-mcp-extras@0.1.0 demo
+> node scripts/demo.mjs
+
+dsh-mcp-extras demo against mock-server/mock-mcp-server.mjs
+package: /mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/mcp-extras/
+state file: /tmp/dsh-mcp-extras-demo-6CzN28/state.json
+
+### 1. configured servers — mcp_extras_servers {} [OK]
+MCP extras servers (1 configured):
+- mock [stdio, idle]: capabilities=unknown (not connected yet); subscriptions active=0, previously subscribed=0
+Use one of these names as the "server" argument to the other mcp_* tools.
+
+### 2. prompt list (auto-paginated) — mcp_prompt_list {} [OK]
+MCP prompts from server "mock" (3):
+- code_review — Code review: Ask the model to review a code snippet. Arguments: code* (Source code to review.), language (Language label; defaults to text.).
+- deploy_checklist — Deploy checklist: Return a short user/assistant deployment checklist for a service. Arguments: service* (Service name to deploy.).
+- env_report — Environment report: Report whether ambient secrets and DSH variables reached the child process.
+
+### 3. prompt get with arguments — mcp_prompt_get {"name":"deploy_checklist","arguments":{"service":"billing"}} [OK]
+MCP prompt "deploy_checklist" from server "mock"
+Description: Deployment checklist prompt
+--- user ---
+Prepare a deployment checklist for billing.
+--- assistant ---
+Checklist for billing:
+1. Run tests
+2. Tag release
+3. Deploy
+
+### 4. resource list — mcp_resource_list {} [OK]
+MCP resources from server "mock" (3):
+- mock://config — config (Mock configuration) [application/json]: Static mock configuration document.
+- mock://status — status (Mock live status) [application/json]: Changes when the mock state file revision changes; supports subscriptions.
+- mock://binary — binary (Binary payload) [application/octet-stream]: A small binary blob exposed as base64 in resources/read.
+
+### 5. resource list templates — mcp_resource_list {"kind":"templates"} [OK]
+MCP resource templates from server "mock" (1):
+- mock://items/{id} — item (Mock item) [application/json]: Parameterized mock item resource.
+
+### 6. live resource read — mcp_resource_read {"uri":"mock://config"} [OK]
+MCP resource mock://config from server "mock" (source: live)
+--- content 1: mock://config [application/json] ---
+{"service":"dsh-mcp-extras-mock","features":["prompts","resources","subscribe"],"subscriptionsEnabled":true,"promptsEnabled":true}
+
+### 7. binary resource read (payload omitted) — mcp_resource_read {"uri":"mock://binary"} [OK]
+MCP resource mock://binary from server "mock" (source: live)
+--- content 1: mock://binary [application/octet-stream] ---
+[binary content omitted: 21 bytes, 28 base64 characters]
+
+### 8. subscribe to status resource — mcp_resource_subscribe {"uri":"mock://status"} [OK]
+Subscribed to MCP resource mock://status on server "mock" (updates refreshed so far: 0).
+The plugin keeps this server connection open and re-reads the resource whenever the server sends notifications/resources/updated; use mcp_resource_read with source "cache" to inspect the latest refreshed snapshot.
+Subscription: subscribed=true, updates=0, lastUpdatedAt=2026-12-15T10:28:31.997Z
+--- content 1: mock://status [application/json] ---
+{"revision":1,"message":"rev-1","updatedAt":"2026-12-15T10:28:31.888Z","readCount":1}
+
+### 9. mock state changed to revision 2; cache refreshed by notification [OK]
+MCP resource mock://status from server "mock" (source: cache)
+Subscription: subscribed=true, updates=1, lastNotificationAt=2026-12-15T10:28:32.022Z, lastUpdatedAt=2026-12-15T10:28:32.026Z
+--- content 1: mock://status [application/json] ---
+{"revision":2,"message":"rev-2","updatedAt":"2026-12-15T10:28:31.998Z","readCount":2}
+
+### 10. unsubscribe from status resource — mcp_resource_unsubscribe {"uri":"mock://status"} [OK]
+Unsubscribed from MCP resource mock://status on server "mock" (server acknowledged; 1 update(s) were refreshed while subscribed).
+
+### 11. after unsubscribe + revision 3; cache stays frozen at revision 2 [OK]
+MCP resource mock://status from server "mock" (source: cache)
+Subscription: subscribed=false, updates=1, lastNotificationAt=2026-12-15T10:28:32.022Z, lastUpdatedAt=2026-12-15T10:28:32.026Z
+--- content 1: mock://status [application/json] ---
+{"revision":2,"message":"rev-2","updatedAt":"2026-12-15T10:28:31.998Z","readCount":2}
+
+### 12. upstream error path (missing prompt) — mcp_prompt_get {"name":"missing_prompt"} [ERROR]
+Error: MCP server "mock" prompts/get failed: Prompt not found: missing_prompt
+
+### Mock server protocol events (summary)
+- 2026-12-15T10:28:31.941Z initialize {"type":"initialize","protocolVersion":"2025-11-25","capabilities":{"prompts":{"listChanged":true},"resources":{"subscribe":true,"listChanged":true}}}
+- 2026-12-15T10:28:31.991Z subscribe {"type":"subscribe","uri":"mock://status","active":["mock://status"]}
+- 2026-12-15T10:28:32.018Z state-change {"type":"state-change","revision":2,"message":"rev-2"}
+- 2026-12-15T10:28:32.018Z notify {"type":"notify","uri":"mock://status","revision":2}
+- 2026-12-15T10:28:32.042Z unsubscribe {"type":"unsubscribe","uri":"mock://status","active":[]}
+- 2026-12-15T10:28:32.059Z state-change {"type":"state-change","revision":3,"message":"rev-3"}
+
+notifications delivered: [2] (expected [2]; revision 3 must not notify after unsubscribe)
+
+protocol trace: /mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/mcp-extras/evidence/mock-protocol-trace-2026-12-15.jsonl
+event log copy: /mnt/d/Projects/dsh/deepseek-community-hub/04-build/dsh-gap-mvp-2026-12-15/mcp-extras/evidence/mock-events-2026-12-15.jsonl
+
+DEMO PASSED

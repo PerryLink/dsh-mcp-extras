@@ -1,0 +1,11 @@
+# dsh-mcp-extras bundle layer.
+#
+# The row is inert until `servers` is non-empty: with no configured servers the
+# plugin registers no tools and adds no system-prompt text. Configure servers
+# in your profile's cordis.patch.yml (patches replace a row's complete config)
+# or through the plugin row's config. See README.md for stdio and HTTP examples.
+- insert:
+    - id: mcp-extras
+      name: dsh-mcp-extras
+      config:
+        servers: {}

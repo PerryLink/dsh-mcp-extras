@@ -1,0 +1,63 @@
+{
+  "name": "dsh-mcp-extras",
+  "version": "0.1.0",
+  "description": "DSH plugin: MCP prompt templates and resource subscriptions over an independent MCP client connection.",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "mock-server",
+    "test",
+    "scripts",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "evidence"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.3.0-rc.2 <0.4.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.2.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:unit": "node --test test/unit.test.mjs",
+    "test:e2e": "node --test test/e2e.test.mjs",
+    "test:http": "node --test test/http-e2e.test.mjs",
+    "test:dsh": "node --test test/dsh-runtime.test.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PerryLink/dsh-mcp-extras.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-mcp-extras#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-mcp-extras/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "mcp",
+    "prompts",
+    "resources",
+    "subscriptions"
+  ]
+}
