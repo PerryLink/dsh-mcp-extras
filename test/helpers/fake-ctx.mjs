@@ -1,7 +1,7 @@
 /**
  * Minimal fake DSH/Cordis context for fast tests that exercise the plugin's
  * tool definitions and hub against the real mock MCP server. The real DSH
- * 0.3.0-rc.2 runtime integration lives in test/dsh-runtime.test.mjs.
+ * 0.3.0-rc.3 runtime integration lives in test/dsh-runtime.test.mjs.
  */
 
 import { apply } from '../../index.js'

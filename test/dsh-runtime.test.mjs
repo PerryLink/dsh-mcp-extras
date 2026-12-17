@@ -1,5 +1,5 @@
 /**
- * Integration test against the real DSH 0.3.0-rc.2 tool runtime loaded
+ * Integration test against the real DSH 0.3.0-rc.3 tool runtime loaded
  * read-only from the local source checkout (DSH_CHECKOUT, default
  * /home/yy/deepseek-harness). Nothing in the checkout is modified.
  */
