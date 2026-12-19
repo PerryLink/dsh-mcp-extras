@@ -1,5 +1,5 @@
 /**
- * Load the installed DSH 0.3.0-rc.3 tool runtime from a read-only source
+ * Load the installed DSH 0.3.0-rc.3/rc.4 tool runtime from a read-only source
  * checkout and mount dsh-mcp-extras as a real Cordis plugin.
  *
  * Nothing is written into the checkout: the runtime modules are imported by

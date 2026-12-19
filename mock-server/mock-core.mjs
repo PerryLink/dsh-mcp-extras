@@ -6,7 +6,7 @@
 
 import { appendFileSync, readFileSync } from 'node:fs'
 
-export const SERVER_INFO = Object.freeze({ name: 'dsh-mcp-extras-mock', version: '0.1.0' })
+export const SERVER_INFO = Object.freeze({ name: 'dsh-mcp-extras-mock', version: '0.1.1' })
 export const STATUS_URI = 'mock://status'
 export const CONFIG_URI = 'mock://config'
 export const BINARY_URI = 'mock://binary'

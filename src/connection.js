@@ -14,7 +14,7 @@ import { McpExtrasError, describeError } from './errors.js'
 import { buildChildEnv } from './env.js'
 import { createGuardedFetch } from './http.js'
 
-export const CLIENT_INFO = Object.freeze({ name: 'dsh-mcp-extras', version: '0.1.0' })
+export const CLIENT_INFO = Object.freeze({ name: 'dsh-mcp-extras', version: '0.1.1' })
 
 /** Maximum bytes of child stderr forwarded to debug logs; the rest is drained. */
 const MAX_STDERR_FORWARD = 2048

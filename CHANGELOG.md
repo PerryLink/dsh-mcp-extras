@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to `dsh-mcp-extras` are documented here.
+
+## 0.1.1 — 2026-12-18
+
+- **DeepSeek Harness `0.3.0-rc.4` compatibility:** re-verified `npm test` (28/28, including the real `ToolRuntime` mount test) against the local DSH `dsh-v0.3.0-rc.4` checkout (`9e7a095561`); DSH rc.4 docs still list MCP prompt templates and resource subscriptions as unsupported, and the `@modelcontextprotocol/client` dependency remains `2.2.0`.
+- `engines.dsh` remains `>=0.3.0-rc.3 <0.4.0`, which admits `0.3.0-rc.4` and `0.3.0-rc.3` under both strict semver and `includePrerelease: true`; README records the 2026-12-18 verification stamp, rc.4 baseline and the `private: false` metadata.
+- Version carriers synced to `0.1.1` (package metadata, `package-lock.json`, MCP `CLIENT_INFO`, mock `SERVER_INFO`, README); this changelog ships in the package. No runtime protocol or tool behavior change.
+- **Release:** `0.1.1` is first-published to npm by the 2026-12-18-rc4 release flow. The first release uses token bootstrap (a valid `NPM_TOKEN`, never stored in the repository); later releases use npm OIDC Trusted Publishing after configuring the trusted publisher on npmjs.com (repo `PerryLink/dsh-mcp-extras`, workflow `release.yml`, environment empty, permission publish).
+
+## 0.1.0 — 2026-12-15
+
+- Initial release: DSH host plugin bundle with an independent MCP client implementing MCP prompt templates and resource subscriptions (7 tools); unit, stdio/HTTP end-to-end, and real DSH `ToolRuntime` tests; mock servers, demo script and evidence.

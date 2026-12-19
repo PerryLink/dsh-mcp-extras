@@ -1,17 +1,19 @@
 # dsh-mcp-extras — DSH MCP prompt 模板 + 资源订阅 MVP
 
-> **发布状态（2026-12-15）**：GitHub https://github.com/PerryLink/dsh-mcp-extras 已发布；npm https://www.npmjs.com/package/dsh-mcp-extras 尚未发布（当前 NPM_TOKEN 无效；首版需有效 token 或网页手动发布，OIDC 需包已存在）。
+> **发布状态（2026-12-18，包版本 0.1.1）**：GitHub https://github.com/PerryLink/dsh-mcp-extras 已发布；**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（https://www.npmjs.com/package/dsh-mcp-extras）。首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）。2026-12-19 发布前 registry 查询为 404。
 
 
-> **状态（2026-12-15）**：本地 MVP 完成；**未发布、未 push**；未修改 `/home/yy/deepseek-harness` 或真实 `~/.dsh`。  
-> **定位**：DSH **外部插件**（bundle）+ 独立 MCP 客户端，补 DSH 0.3.0-rc.3 明确不支持的 **MCP prompt templates** 与 **resource subscriptions**。**不是 DSH 官方支持**，DSH 文档与源码未改动。
-> **实测**：DSH `0.3.0-rc.3` 真实 ToolRuntime 挂载通过；stdio + Streamable HTTP 本地 mock 均通过；`npm test` **28/28 通过**。
+> **状态（2026-12-18）**：本地 MVP 完成，版本 **0.1.1**（DSH `0.3.0-rc.4` 兼容/验证轮）；0.1.1 由 2026-12-18-rc4 发布流程推送 main/tag 并首发到 npm（本开发子代理不 push/tag/publish）；未修改 `/home/yy/deepseek-harness` 或真实 `~/.dsh`。  
+> **定位**：DSH **外部插件**（bundle）+ 独立 MCP 客户端，补 DSH 0.3.0-rc.3 / 0.3.0-rc.4 明确不支持的 **MCP prompt templates** 与 **resource subscriptions**。**不是 DSH 官方支持**，DSH 文档与源码未改动。
+> **实测**：DSH `0.3.0-rc.4`（`dsh-v0.3.0-rc.4`）真实 ToolRuntime 挂载通过；stdio + Streamable HTTP 本地 mock 均通过；`npm test` **28/28 通过**。
+>
+> 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 ---
 
 ## 0. 核实结论（先核后做，不重复建设）
 
-### 0.1 DSH 0.3.0-rc.3 自身
+### 0.1 DSH 0.3.0-rc.3 / 0.3.0-rc.4 自身
 
 - `docs/subsystems/mcp.md` §Limits（第 105 行）原文：
 
@@ -22,7 +24,8 @@
   - `mcp-client` 只把 MCP `tools` 桥接到 `ctx.tools`，并在 `server-context.ts` 中为 `resources/list`、`resources/templates/list`、`resources/read` 注册 provider；没有 `prompts/*`、`resources/subscribe` 路径。
   - `mcp-resources` 的 `McpResourceRequest` 只有 `resources/list | resources/templates/list | resources/read` 三种。
   - client **不发布共享 `ctx.mcp` 服务**（`mcp.md` 第 43 行）；`ctx.mcpManager.list()` 只返回 `name / configured / status / authorization`，**不暴露** command/url/headers 等 transport 配置。
-  - 结论：**在不改 DSH checkout 的前提下，外部插件无法复用内置 MCP 连接或读取其 server 配置**；只能独立连接、独立声明 server，并明确说明「不共享内置 MCP」。
+-  - 结论：**在不改 DSH checkout 的前提下，外部插件无法复用内置 MCP 连接或读取其 server 配置**；只能独立连接、独立声明 server，并明确说明「不共享内置 MCP」。
+- **2026-12-18 复核（rc.4）**：rc.4 checkout 的 `docs/subsystems/mcp.md:105` 仍写明 prompt templates / elicitation / task-based execution / resource subscriptions unsupported；`packages/mcp/mcp-client/package.json` 的 `@modelcontextprotocol/client` 仍为 `2.2.0`；`packages/mcp` 源码结构未变。
 
 ### 0.2 市场核查（2026-12-15）
 
@@ -34,7 +37,7 @@
 
 ## 1. 能力范围
 
-一个 DSH Host 插件（bundle）+ 独立 MCP 客户端（官方 SDK `@modelcontextprotocol/client@2.2.0`，与 DSH 0.3.0-rc.3 使用的版本一致），注册 **7 个工具**：
+一个 DSH Host 插件（bundle）+ 独立 MCP 客户端（官方 SDK `@modelcontextprotocol/client@2.2.0`，与 DSH 0.3.0-rc.3 / 0.3.0-rc.4 使用的版本一致），注册 **7 个工具**：
 
 | 工具 | 作用 | 关键参数 | 依赖 server capability |
 |---|---|---|---|
@@ -119,14 +122,14 @@ server 配置（名字须匹配 `[A-Za-z0-9_-]{1,32}`）：
 
 ## 3. 安装与集成（DSH 外部插件，不改 checkout）
 
-> 本节按 DSH 0.3.0-rc.3 的插件/bundle 文档编写；为遵守约束，**未在真实 `~/.dsh`/Web profile 上执行安装**。真实运行验证是通过只读加载 DSH checkout 的 ToolRuntime 在进程内挂载插件完成的（见 §4）。如安装到真实 profile，请在可丢弃 profile 上先验证。
+> 本节按 DSH 0.3.0-rc.3 / 0.3.0-rc.4 的插件/bundle 文档编写；为遵守约束，**未在真实 `~/.dsh`/Web profile 上执行安装**。真实运行验证是通过只读加载 DSH checkout 的 ToolRuntime 在进程内挂载插件完成的（见 §4）。如安装到真实 profile，请在可丢弃 profile 上先验证。
 
 ### 3.1 前置
 
-- DSH `>=0.3.0-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`；实测 0.3.0-rc.3）。
-- Node.js `>=22.19.0`（DSH 0.3.0-rc.3 本身跑在 Node 24.22.3；测试环境 Node v24.22.3）。
+- DSH `>=0.3.0-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`；2026-12-18 在 `0.3.0-rc.4` 实测；strict 与 `includePrerelease: true` 均接受 `0.3.0-rc.4` / `0.3.0-rc.3`）。
+- Node.js `>=22.19.0`（DSH 0.3.0-rc.3 / rc.4 本身跑在 Node 24.22.3；测试环境 Node v24.22.3）。
 - 首次使用前在包目录安装依赖：`npm install`（运行时只依赖 `@modelcontextprotocol/client@2.2.0`；`package-lock.json` 已提供）。本目录当前已装好 `node_modules` 以便直接跑测试；`node_modules/` 已 gitignore。
-- 包为 `private: true`（未发布 npm；本地目录安装即可；如需发布需评估包名/引擎/许可证）。
+- 包为 `private: false`；**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）。本地目录安装仍可用；发布通道与 bootstrap 前置见 `PUBLISHING.md`。
 
 ### 3.2 安装方式
 
@@ -195,7 +198,7 @@ stdio + HTTP 混合示例（profile `cordis.patch.yml`）：
 ### 4.1 运行
 
 ```sh
-cd 04-build/dsh-gap-mvp-2026-12-15/mcp-extras
+cd /mnt/d/Projects/dsh/plugins/dsh-mcp-extras
 npm install        # 仅首次；本目录当前已安装
 npm test           # 28 个测试（预计 ~2-4s）
 npm run demo       # 可复跑演示；输出打印到 stdout，并写 evidence/ 的 trace/events
@@ -203,20 +206,20 @@ npm run demo       # 可复跑演示；输出打印到 stdout，并写 evidence/
 
 脚本：`test:unit`、`test:e2e`（fake ctx + 真 mock stdio）、`test:http`（Streamable HTTP + SSE）、`test:dsh`（真实 DSH ToolRuntime；若 checkout 不存在则 skip，可用 `DSH_CHECKOUT=/path/to/deepseek-harness` 指定）。
 
-### 4.2 结果（2026-12-15 本机实测；2026-12-17 复核 DSH 0.3.0-rc.3）
+### 4.2 结果（2026-12-15 本机实测；2026-12-17 复核 DSH 0.3.0-rc.3；2026-12-18 复核 DSH 0.3.0-rc.4）
 
-- **`npm test`：28/28 通过**（`node --test test/*.test.mjs`；Node v24.22.3；DSH checkout `0.3.0-rc.3`）。
+-- **`npm test`：28/28 通过**（`node --test test/*.test.mjs`；Node v24.22.3；2026-12-18 在 DSH checkout `0.3.0-rc.4`（`9e7a095561`）上复跑）。
   - `test/unit.test.mjs`：16 项 — 配置校验/默认值/拒绝路径、环境 scrub、秘密 redactor、错误截断、投影/渲染、HTTP URL/redirect/响应体守卫。
   - `test/e2e.test.mjs`：10 项 — stdio mock 全链路：prompts/list/get、分页、缺失 prompt 错误、resources list/templates/read（含二进制省略）、subscribe → notification 驱动刷新 → unsubscribe 冻结、capability 缺失报错、env scrub、订阅上限、参数校验、连接失败、空配置、销毁关闭子进程、连接断开后订阅 stale/下次调用重连/重订阅清 retired、stderr 噪声排空。
   - `test/http-e2e.test.mjs`：1 项 — Streamable HTTP mock 全链路：prompts、resources、SSE `resources/updated` 通知驱动刷新、unsubscribe 后不再刷新、3xx redirect 拒绝。
-  - `test/dsh-runtime.test.mjs`：1 项 — 真实 DSH **0.3.0-rc.3** ToolRuntime（只读加载 `/home/yy/deepseek-harness` 的已构建库）：7 个工具注册进 `ctx.tools`、原生 root 的 `systemPrompt.assemble({})` 声明全部工具并含 `mcp-extras-servers` 段（order 3100）、prompts / resources / 订阅刷新 / 取消 / 销毁关闭 mock 子进程全部通过。
+  - `test/dsh-runtime.test.mjs`：1 项 — 真实 DSH **0.3.0-rc.4** ToolRuntime（只读加载 `/home/yy/deepseek-harness` 的已构建库）：7 个工具注册进 `ctx.tools`、原生 root 的 `systemPrompt.assemble({})` 声明全部工具并含 `mcp-extras-servers` 段（order 3100）、prompts / resources / 订阅刷新 / 取消 / 销毁关闭 mock 子进程全部通过。
 - 证据文件：
   - [`evidence/test-run-2026-12-15.txt`](evidence/test-run-2026-12-15.txt) — 完整测试输出（含 DSH 版本诊断）
   - [`evidence/demo-2026-12-15.txt`](evidence/demo-2026-12-15.txt) — demo 输出（12 步全部 OK）
   - [`evidence/mock-protocol-trace-2026-12-15.jsonl`](evidence/mock-protocol-trace-2026-12-15.jsonl) — 逐帧 JSON-RPC trace（initialize 2025-11-25、prompts/list ×2、prompts/get、resources/list、templates、read、subscribe、notify、unsubscribe…）
   - [`evidence/mock-events-2026-12-15.jsonl`](evidence/mock-events-2026-12-15.jsonl) — mock server 事件日志（subscribe/state-change/notify/unsubscribe）
   - [`evidence/market-verification-2026-12-15.md`](evidence/market-verification-2026-12-15.md) — 市场/上游核实
-- 上述证据文件是 2026-12-15 在 DSH 0.3.0-rc.2 上采集的历史快照；2026-12-17 在 DSH 0.3.0-rc.3 上复跑 `npm test` 28/28 通过，未重新生成这些文件。
+- 上述证据文件是 2026-12-15 在 DSH 0.3.0-rc.2 上采集的历史快照；2026-12-17 在 DSH 0.3.0-rc.3、2026-12-18 在 DSH 0.3.0-rc.4 上复跑 `npm test` 均 28/28 通过，未重新生成这些文件。
 - Mock server：`mock-server/mock-mcp-server.mjs`（stdio，newline-delimited JSON-RPC 2.0）与 `mock-server/mock-http-server.mjs`（Streamable HTTP：POST JSON-RPC、GET SSE 推送、`/redirect` 302 夹具），共享 `mock-core.mjs`。它们是**本地测试夹具**，不是真实 MCP server；支持 `--no-prompts` / `--no-subscribe` 用于 capability 缺失测试，`MOCK_STATE_FILE` revision 变更触发 `notifications/resources/updated`。`MOCK_STDERR_NOISE=1` 用于 stderr 排空路径；`MOCK_EVENT_LOG` / `MOCK_TRACE_FILE` 写证据。
 
 ### 4.3 覆盖边界（未测/未包含）
@@ -226,7 +229,7 @@ npm run demo       # 可复跑演示；输出打印到 stdout，并写 evidence/
 - 未跑真实 LLM turn（工具由 fake harness / DSH `ctx.tools.execute` 直接调用）；未验证模型实际调用工具的提示词效果。
 - 未测试：OAuth、`${credential:REF}`、现代 2026-07-28 握手与 `subscriptions/listen`、`resources/list_changed` / `prompts/list_changed`、自动重连/重订阅、连接断开后自动恢复、资源大列表/大二进制性能、Windows/PowerShell 特有路径、PTC root 下的 SDK 类型生成/程序调用（真实 DSH 测试用 Native root；参数/输出 schema 已按 DSH enforced JSON-Schema 子集书写）。
 - HTTP mock 是**无状态**的：不覆盖 `Mcp-Session-Id`、会话过期、DELETE 终止、服务端主动重连等。真实 Streamable HTTP 服务端行为可能不同。
-- **未安装到真实 profile / 未发布 npm / 未 push**：包名 `dsh-mcp-extras`、`private: true`；npm registry 查询该名 404（未占用，未发布）。
+- **未安装到真实 profile**：包名 `dsh-mcp-extras`、`private: false`；**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing，需配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）；2026-12-19 发布前 npm registry 查询为 404；发布由主代理流程执行，本开发子代理不 push/tag/publish。
 
 ---
 
@@ -268,7 +271,7 @@ npm run demo       # 可复跑演示；输出打印到 stdout，并写 evidence/
 - **作用域与策略**：工具全局注册，未按 Agent scope 选 server/资源；未集成 DSH 的 per-agent 资源可见性、审批/权限策略；`tools.restrict()` 可按名隐藏工具但无 server 级粒度。
 - **协议现代特性**：elicitation、tasks、MCP Apps 仍未支持（不在本 MVP 范围；`dsh-mcp-pro` 覆盖了其中 tasks/elicitation）。
 - **验证缺口**：未在真实 profile/Web GUI 安装验证，未对真实第三方 MCP server 做兼容性测试，未用真实 LLM 运行；HTTP mock 无状态，未覆盖 session 生命周期。
-- **发布**：未发布 npm、未 push、未创建 GitHub 仓库（按任务约束）；`private: true` 防止误发布；包名未在 npm 占用。
+- **发布**：**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）；GitHub 仓库 `PerryLink/dsh-mcp-extras` 已存在；发布由主代理流程推送 main/tag，本开发子代理不 push/tag/publish；`private: false`；发布通道为 tag 触发的 `release.yml`（带包存在性 bootstrap guard，见 `PUBLISHING.md`）。
 
 ---
 
@@ -278,6 +281,7 @@ npm run demo       # 可复跑演示；输出打印到 stdout，并写 evidence/
 mcp-extras/
 ├── package.json                 # bundle manifest（dsh.bundle.patch + engines.dsh + 依赖）
 ├── package-lock.json
+├── CHANGELOG.md
 ├── cordis.patch.yml             # bundle 层：插入 mcp-extras 行（默认 servers: {}）
 ├── index.js                     # DSH 插件入口：apply / inject=['tools'] / 工具注册 / 可选 prompt section / 清理
 ├── src/
@@ -297,7 +301,7 @@ mcp-extras/
 │   ├── unit.test.mjs
 │   ├── e2e.test.mjs
 │   ├── http-e2e.test.mjs
-│   ├── dsh-runtime.test.mjs     # 真实 DSH 0.3.0-rc.3 ToolRuntime 挂载
+│   ├── dsh-runtime.test.mjs     # 真实 DSH 0.3.0-rc.3/rc.4 ToolRuntime 挂载
 │   └── helpers/                 # common / fake-ctx / dsh-runtime
 ├── scripts/demo.mjs             # 可复跑演示 + evidence 采集
 ├── locale/en.json, locale/zh.json
@@ -310,6 +314,6 @@ mcp-extras/
 
 ## 8. 声明
 
-- 本插件是**外部社区方案**，不代表 DSH 官方；DSH 0.3.0-rc.3 文档仍将 MCP prompts 与 resource subscriptions 列为 unsupported。
-- 本目录未修改 `/home/yy/deepseek-harness`、未写入真实 `~/.dsh`、未发布 npm、未 push git；所有测试临时文件位于 `mktemp` 目录并在测试结束时清理。
+- 本插件是**外部社区方案**，不代表 DSH 官方；DSH 0.3.0-rc.3 / 0.3.0-rc.4 文档仍将 MCP prompts 与 resource subscriptions 列为 unsupported。
+- 本目录未修改 `/home/yy/deepseek-harness`、未写入真实 `~/.dsh`；0.1.1 由 2026-12-18-rc4 发布流程首发到 npm（发布由主代理流程执行，本开发子代理不 push/tag/publish）；所有测试临时文件位于 `mktemp` 目录并在测试结束时清理。
 - 市场核实基于 2026-12-15 的公开信息快照，存在检索不完备性；详见 `evidence/market-verification-2026-12-15.md`。
