@@ -26,8 +26,8 @@
     "evidence"
   ],
   "engines": {
-    "node": ">=22.19.0",
-    "dsh": ">=0.3.0-rc.3 <0.4.0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "2.2.0"
@@ -41,6 +41,7 @@
     "demo": "node scripts/demo.mjs"
   },
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

@@ -5,7 +5,7 @@
 # in your profile's cordis.patch.yml (patches replace a row's complete config)
 # or through the plugin row's config. See README.md for stdio and HTTP examples.
 - insert:
-    - id: mcp-extras
+    - id: perrylink-mcp-extras
       name: dsh-mcp-extras
       config:
         servers: {}
