@@ -1,9 +1,9 @@
 # dsh-mcp-extras — DSH MCP prompt 模板 + 资源订阅 MVP
 
-> **发布状态（2026-12-18，包版本 0.1.2）**：GitHub https://github.com/PerryLink/dsh-mcp-extras 已发布；**0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（https://www.npmjs.com/package/dsh-mcp-extras）。首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）。2026-12-19 发布前 registry 查询为 404。
+> **发布状态（2026-12-18，包版本 0.1.3）**：GitHub https://github.com/PerryLink/dsh-mcp-extras 已发布；**0.1.3 由 2026-12-18-rc4 发布流程首发到 npm**（https://www.npmjs.com/package/dsh-mcp-extras）。首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）。2026-12-19 发布前 registry 查询为 404。
 
 
-> **状态（2026-12-18）**：本地 MVP 完成，版本 **0.1.2**（DSH `0.3.0-rc.4` 兼容/验证轮）；0.1.2 由 2026-12-18-rc4 发布流程推送 main/tag 并首发到 npm（本开发子代理不 push/tag/publish）；未修改 `/home/yy/deepseek-harness` 或真实 `~/.dsh`。  
+> **状态（2026-12-18）**：本地 MVP 完成，版本 **0.1.3**（DSH `0.3.0-rc.4` 兼容/验证轮）；0.1.3 由 2026-12-18-rc4 发布流程推送 main/tag 并首发到 npm（本开发子代理不 push/tag/publish）；未修改 `/home/yy/deepseek-harness` 或真实 `~/.dsh`。  
 > **定位**：DSH **外部插件**（bundle）+ 独立 MCP 客户端，补 DSH 0.3.0-rc.3 / 0.3.0-rc.4 明确不支持的 **MCP prompt templates** 与 **resource subscriptions**。**不是 DSH 官方支持**，DSH 文档与源码未改动。
 > **实测**：DSH `0.3.0-rc.4`（`dsh-v0.3.0-rc.4`）真实 ToolRuntime 挂载通过；stdio + Streamable HTTP 本地 mock 均通过；`npm test` **28/28 通过**。
 >
@@ -129,7 +129,7 @@ server 配置（名字须匹配 `[A-Za-z0-9_-]{1,32}`）：
 - DSH `>=0.3.0-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`；2026-12-18 在 `0.3.0-rc.4` 实测；strict 与 `includePrerelease: true` 均接受 `0.3.0-rc.4` / `0.3.0-rc.3`）。
 - Node.js `>=22.19.0`（DSH 0.3.0-rc.3 / rc.4 本身跑在 Node 24.22.3；测试环境 Node v24.22.3）。
 - 首次使用前在包目录安装依赖：`npm install`（运行时只依赖 `@modelcontextprotocol/client@2.2.0`；`package-lock.json` 已提供）。本目录当前已装好 `node_modules` 以便直接跑测试；`node_modules/` 已 gitignore。
-- 包为 `private: false`；**0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）。本地目录安装仍可用；发布通道与 bootstrap 前置见 `PUBLISHING.md`。
+- 包为 `private: false`；**0.1.3 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）。本地目录安装仍可用；发布通道与 bootstrap 前置见 `PUBLISHING.md`。
 
 ### 3.2 安装方式
 
@@ -229,7 +229,7 @@ npm run demo       # 可复跑演示；输出打印到 stdout，并写 evidence/
 - 未跑真实 LLM turn（工具由 fake harness / DSH `ctx.tools.execute` 直接调用）；未验证模型实际调用工具的提示词效果。
 - 未测试：OAuth、`${credential:REF}`、现代 2026-07-28 握手与 `subscriptions/listen`、`resources/list_changed` / `prompts/list_changed`、自动重连/重订阅、连接断开后自动恢复、资源大列表/大二进制性能、Windows/PowerShell 特有路径、PTC root 下的 SDK 类型生成/程序调用（真实 DSH 测试用 Native root；参数/输出 schema 已按 DSH enforced JSON-Schema 子集书写）。
 - HTTP mock 是**无状态**的：不覆盖 `Mcp-Session-Id`、会话过期、DELETE 终止、服务端主动重连等。真实 Streamable HTTP 服务端行为可能不同。
-- **未安装到真实 profile**：包名 `dsh-mcp-extras`、`private: false`；**0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing，需配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）；2026-12-19 发布前 npm registry 查询为 404；发布由主代理流程执行，本开发子代理不 push/tag/publish。
+- **未安装到真实 profile**：包名 `dsh-mcp-extras`、`private: false`；**0.1.3 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing，需配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）；2026-12-19 发布前 npm registry 查询为 404；发布由主代理流程执行，本开发子代理不 push/tag/publish。
 
 ---
 
@@ -271,7 +271,7 @@ npm run demo       # 可复跑演示；输出打印到 stdout，并写 evidence/
 - **作用域与策略**：工具全局注册，未按 Agent scope 选 server/资源；未集成 DSH 的 per-agent 资源可见性、审批/权限策略；`tools.restrict()` 可按名隐藏工具但无 server 级粒度。
 - **协议现代特性**：elicitation、tasks、MCP Apps 仍未支持（不在本 MVP 范围；`dsh-mcp-pro` 覆盖了其中 tasks/elicitation）。
 - **验证缺口**：未在真实 profile/Web GUI 安装验证，未对真实第三方 MCP server 做兼容性测试，未用真实 LLM 运行；HTTP mock 无状态，未覆盖 session 生命周期。
-- **发布**：**0.1.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）；GitHub 仓库 `PerryLink/dsh-mcp-extras` 已存在；发布由主代理流程推送 main/tag，本开发子代理不 push/tag/publish；`private: false`；发布通道为 tag 触发的 `release.yml`（带包存在性 bootstrap guard，见 `PUBLISHING.md`）。
+- **发布**：**0.1.3 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-mcp-extras, workflow=release.yml, environment 空, permission=publish）；GitHub 仓库 `PerryLink/dsh-mcp-extras` 已存在；发布由主代理流程推送 main/tag，本开发子代理不 push/tag/publish；`private: false`；发布通道为 tag 触发的 `release.yml`（带包存在性 bootstrap guard，见 `PUBLISHING.md`）。
 
 ---
 
@@ -315,5 +315,5 @@ mcp-extras/
 ## 8. 声明
 
 - 本插件是**外部社区方案**，不代表 DSH 官方；DSH 0.3.0-rc.3 / 0.3.0-rc.4 文档仍将 MCP prompts 与 resource subscriptions 列为 unsupported。
-- 本目录未修改 `/home/yy/deepseek-harness`、未写入真实 `~/.dsh`；0.1.2 由 2026-12-18-rc4 发布流程首发到 npm（发布由主代理流程执行，本开发子代理不 push/tag/publish）；所有测试临时文件位于 `mktemp` 目录并在测试结束时清理。
+- 本目录未修改 `/home/yy/deepseek-harness`、未写入真实 `~/.dsh`；0.1.3 由 2026-12-18-rc4 发布流程首发到 npm（发布由主代理流程执行，本开发子代理不 push/tag/publish）；所有测试临时文件位于 `mktemp` 目录并在测试结束时清理。
 - 市场核实基于 2026-12-15 的公开信息快照，存在检索不完备性；详见 `evidence/market-verification-2026-12-15.md`。
