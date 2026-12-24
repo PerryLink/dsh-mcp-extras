@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的独立 MCP 扩展客户端插件——通过 stdio 与 Streamable HTTP 补齐 MCP Prompt 模板与资源订阅实时刷新能力。**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · MIT · `@modelcontextprotocol/client@2.2.0`
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · `@modelcontextprotocol/client@2.2.0`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -85,11 +85,11 @@ dsh plugin --profile <profile> add dsh-mcp-extras
 - **独立连接不共享内置 MCP**：不复用 DSH 内置 MCP 连接、OAuth 与 `${credential:REF}` 模板；同一 server 在两处同时配置会建立第二条连接。
 - **stdio 子进程无沙箱**：子进程以当前系统用户权限运行；启动前会清洗匹配 `/KEY|PASSWORD|SECRET|TOKEN/i` 与 `DSH_` 前缀的父环境变量，再合并显式 `env`。
 - **HTTP 安全守卫**：默认仅允许 `https://` 与 loopback `http://`，拒绝 URL 内嵌凭据与 3xx 重定向，并限制响应体大小。
-- **实测边界**：`npm test` 28/28 通过（覆盖单元测试、stdio mock、Streamable HTTP mock 与真实 DSH `0.3.0-rc.4` `ToolRuntime`）；尚未覆盖第三方生产 MCP server 矩阵、Web GUI 实装与 `list_changed` 通知。
+- **实测边界**：`npm test` 28/28 通过（覆盖单元测试、stdio mock、Streamable HTTP mock 与真实 DSH `0.4.0-alpha.1` `ToolRuntime`）；尚未覆盖第三方生产 MCP server 矩阵、Web GUI 实装与 `list_changed` 通知。
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **运行时依赖**：`@modelcontextprotocol/client@2.2.0`
 

@@ -7,7 +7,7 @@ English | [简体中文](README-zh.md)
 **Independent MCP client plugin for DeepSeek Harness — adds MCP prompt templates and live resource subscriptions with cached refresh over stdio and Streamable HTTP.**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · MIT · `@modelcontextprotocol/client@2.2.0`
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · `@modelcontextprotocol/client@2.2.0`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -85,11 +85,11 @@ All global budgets and server transports are configured under `id: mcp-extras` i
 - **Independent connections**: Does not share DSH's built-in MCP connections, OAuth flows, or `${credential:REF}` templates; declaring the same server in both places opens a second connection.
 - **Unsandboxed stdio subprocesses**: `stdio` commands run with the current OS user's permissions. Parent environment variables matching `/KEY|PASSWORD|SECRET|TOKEN/i` or starting with `DSH_` are scrubbed before merging explicit `env`.
 - **HTTP transport guards**: Permits `https://` and loopback `http://` by default, rejects URL-embedded credentials and 3xx redirects, and enforces `maxResponseBytes`.
-- **Verification boundary**: 28/28 tests pass across unit, stdio mock, Streamable HTTP mock, and real DSH `0.3.0-rc.4` `ToolRuntime` integration; third-party production MCP servers, live Web GUI installation, OAuth, and `list_changed` notifications are outside the verified scope.
+- **Verification boundary**: 28/28 tests pass across unit, stdio mock, Streamable HTTP mock, and real DSH `0.4.0-alpha.1` `ToolRuntime` integration; third-party production MCP servers, live Web GUI installation, OAuth, and `list_changed` notifications are outside the verified scope.
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Runtime dependency**: `@modelcontextprotocol/client@2.2.0`
 
