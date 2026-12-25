@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的独立 MCP 扩展客户端插件——通过 stdio 与 Streamable HTTP 补齐 MCP Prompt 模板与资源订阅实时刷新能力。**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · MIT · `@modelcontextprotocol/client@2.2.0`
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · `@modelcontextprotocol/client@2.2.0`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -89,7 +89,7 @@ dsh plugin --profile <profile> add dsh-mcp-extras
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
 - **运行时依赖**：`@modelcontextprotocol/client@2.2.0`
 
