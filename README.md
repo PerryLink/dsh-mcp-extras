@@ -7,7 +7,7 @@ English | [简体中文](README-zh.md)
 **Independent MCP client plugin for DeepSeek Harness — adds MCP prompt templates and live resource subscriptions with cached refresh over stdio and Streamable HTTP.**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · `@modelcontextprotocol/client@2.2.0`
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · `@modelcontextprotocol/client@2.2.0`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -121,6 +121,6 @@ npm test
 npm run demo
 ```
 
-Licensed under the [MIT](LICENSE) License.
+Licensed under the [Apache-2.0](LICENSE) License.
 
 <!-- automd:footer -->

@@ -4,7 +4,7 @@
   "description": "DSH plugin: MCP prompt templates and resource subscriptions over an independent MCP client connection.",
   "private": false,
   "type": "module",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "exports": {
     ".": "./index.js",
     "./package.json": "./package.json",
