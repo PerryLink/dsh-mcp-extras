@@ -42,6 +42,8 @@ dsh plugin --profile <profile> add dsh-mcp-extras
 
 当 `servers` 为空对象 `{}` 时，插件保持空闲状态，不注册任何工具也不追加系统提示词。
 
+**首跑对话示例（配置 server 后）**：*「用 `mcp_prompt_list` 列出 `local` 服务上可用的 MCP Prompt 模板，或用 `mcp_resource_subscribe` 订阅指定资源 URI。」*
+
 ## 核心能力
 
 - **MCP Prompt 模板检索与渲染**：通过 `mcp_prompt_list` 自动聚合分页列出模板，通过 `mcp_prompt_get` 代入参数获取消息文本（二进制内容仅输出描述，不内联 base64）。

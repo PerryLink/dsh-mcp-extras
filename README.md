@@ -42,6 +42,8 @@ Declare one or more MCP servers under `id: mcp-extras` in your profile's `cordis
 
 When `servers` is empty (`{}`), the plugin remains idle and registers zero tools or prompt sections.
 
+**First-run chat prompt (after configuring a server):** *"List available MCP prompt templates on server `local` with `mcp_prompt_list`, or subscribe to a resource URI with `mcp_resource_subscribe`."*
+
 ## Core Capabilities
 
 - **MCP prompt templates**: Lists paginated prompt templates (`mcp_prompt_list`) and renders prompt messages with arguments (`mcp_prompt_get`, describing binary blobs without inlining base64).
