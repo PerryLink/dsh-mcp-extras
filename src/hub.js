@@ -55,10 +55,18 @@ export class McpExtrasHub {
     this.subscriptionSequence = 0
     this.disposed = false
     this.lifetime = new AbortController()
+    const fiberSignal = _ctx?.fiber?.signal
+    if (fiberSignal) {
+      if (fiberSignal.aborted) {
+        this.lifetime.abort(fiberSignal.reason)
+      } else {
+        fiberSignal.addEventListener('abort', () => this.lifetime.abort(fiberSignal.reason), { once: true })
+      }
+    }
   }
 
   #assertLive() {
-    if (this.disposed) throw new McpExtrasError('mcp-extras plugin is disposed', 'MCP_EXTRAS_CLOSED')
+    if (this.disposed || this.ctx?.fiber?.signal?.aborted) throw new McpExtrasError('mcp-extras plugin is disposed', 'MCP_EXTRAS_CLOSED')
   }
 
   /**

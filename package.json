@@ -25,7 +25,8 @@
     "README-zh.md",
     "docs/*.md",
     "LICENSE",
-    "evidence"
+    "evidence",
+    "README-en.md"
   ],
   "engines": {
     "node": ">=24.9.0 <25",
@@ -46,7 +47,10 @@
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "repository": {
     "type": "git",
@@ -63,6 +67,7 @@
     "mcp",
     "prompts",
     "resources",
-    "subscriptions"
+    "subscriptions",
+    "perrylink"
   ]
 }
