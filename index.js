@@ -67,7 +67,10 @@ function registerPromptSection(ctx, config, logger) {
 
   if (typeof ctx.inject === 'function') {
     try {
-      ctx.inject(['systemPrompt'], (inner) => attach(inner))
+      ctx.inject(['systemPrompt'], (inner) => {
+        if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted || inner?.fiber?.isDisposed || inner?.fiber?.signal?.aborted) return
+        attach(inner)
+      })
     } catch (error) {
       logger.warn(`mcp-extras: systemPrompt injection failed: ${String(error?.message ?? error)}`)
     }
@@ -82,6 +85,7 @@ function registerPromptSection(ctx, config, logger) {
  * @param {unknown} rawConfig
  */
 export function apply(ctx, rawConfig) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   const config = resolveConfig(rawConfig)
   const logger = createLogger(ctx)
 

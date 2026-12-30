@@ -1,7 +1,5 @@
 # dsh-mcp-extras
 
-[简体中文](README.md) · [English](README-en.md)
-
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 English | [简体中文](README-zh.md)
@@ -9,7 +7,7 @@ English | [简体中文](README-zh.md)
 **Independent MCP client plugin for DeepSeek Harness — adds MCP prompt templates and live resource subscriptions with cached refresh over stdio and Streamable HTTP.**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · `@modelcontextprotocol/client@2.2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · `@modelcontextprotocol/client@2.2.0`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -17,13 +15,13 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-mcp-extras 对当前工作区执行一次快速检查并输出结构化摘要。
+> List available MCP prompt templates on server `local` with `mcp_prompt_list`, or subscribe to a resource URI with `mcp_resource_subscribe`.
 
 ## Overview
 
-`dsh-mcp-extras` is an external DeepSeek Harness (DSH) bundle that brings MCP prompt templates (`prompts/list`, `prompts/get`) and resource subscriptions (`resources/subscribe`, `notifications/resources/updated` cache refresh, `resources/unsubscribe`) to DSH 0.3.x — capabilities that DSH's built-in MCP client intentionally leaves unsupported.
+`dsh-mcp-extras` is an external DeepSeek Harness (DSH) bundle that brings MCP prompt templates (`prompts/list`, `prompts/get`) and resource subscriptions (`resources/subscribe`, `notifications/resources/updated` cache refresh, `resources/unsubscribe`) to DSH 0.4.x — capabilities that DSH's built-in MCP client intentionally leaves unsupported.
 
 Because DSH's built-in MCP manager does not publish a shared client service or transport config, `dsh-mcp-extras` opens its own lazy, persistent `@modelcontextprotocol/client@2.2.0` connections for servers explicitly declared in its plugin config, registering seven meta-tools when at least one server is configured.
 
@@ -98,8 +96,8 @@ All global budgets and server transports are configured under `id: mcp-extras` i
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (compatible with `0.4.1-alpha.1` PTC default mode)
+- **Node.js**: `^24.22.3 || >=26.13.1`
 - **Runtime dependency**: `@modelcontextprotocol/client@2.2.0`
 
 ## Extensions & Advanced Usage
@@ -137,3 +135,4 @@ Licensed under the [Apache-2.0](LICENSE) License.
 ### 从 DSH Desktop 市场安装
 
 所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+<!-- /automd:footer -->

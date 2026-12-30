@@ -160,15 +160,24 @@ export class ServerConnection {
     }
   }
 
-  #combinedSignal(signal) {
-    const signals = [this.lifetime.signal]
-    if (signal !== undefined && signal !== null) signals.push(signal)
-    if (signals.length === 1) return signals[0]
-    return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
-  }
-
-  #requestOptions(signal) {
-    return { timeout: this.config.requestTimeoutMs, signal: this.#combinedSignal(signal) }
+  async #withCombinedSignal(signal, fn) {
+    if (signal === undefined || signal === null) return await fn(this.lifetime.signal)
+    const controller = new AbortController()
+    const listeners = []
+    for (const s of [this.lifetime.signal, signal]) {
+      if (s.aborted) {
+        controller.abort(s.reason)
+        break
+      }
+      const onAbort = () => controller.abort(s.reason)
+      s.addEventListener('abort', onAbort, { once: true })
+      listeners.push([s, onAbort])
+    }
+    try {
+      return await fn(controller.signal)
+    } finally {
+      for (const [s, onAbort] of listeners) s.removeEventListener('abort', onAbort)
+    }
   }
 
   #connectError(operation, error) {
@@ -224,7 +233,7 @@ export class ServerConnection {
     this.transport = transport
 
     try {
-      await client.connect(transport, { timeout: this.config.connectTimeoutMs, signal: this.#combinedSignal(signal) })
+      await this.#withCombinedSignal(signal, (combined) => client.connect(transport, { timeout: this.config.connectTimeoutMs, signal: combined }))
       if (this.disposed) throw new Error('plugin disposed while connecting')
       this.capabilities = client.getServerCapabilities() ?? {}
       this.serverInfo = client.getServerVersion()
@@ -301,7 +310,7 @@ export class ServerConnection {
   async #call(operation, signal, fn) {
     await this.ensureConnected(signal)
     try {
-      return await fn(this.client, this.#requestOptions(signal))
+      return await this.#withCombinedSignal(signal, (combined) => fn(this.client, { timeout: this.config.requestTimeoutMs, signal: combined }))
     } catch (error) {
       throw this.#connectError(operation, error)
     }
