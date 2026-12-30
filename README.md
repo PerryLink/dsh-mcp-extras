@@ -23,7 +23,7 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Nod
 
 `dsh-mcp-extras` is an external DeepSeek Harness (DSH) bundle that brings MCP prompt templates (`prompts/list`, `prompts/get`) and resource subscriptions (`resources/subscribe`, `notifications/resources/updated` cache refresh, `resources/unsubscribe`) to DSH 0.4.x — capabilities that DSH's built-in MCP client intentionally leaves unsupported.
 
-Because DSH's built-in MCP manager does not publish a shared client service or transport config, `dsh-mcp-extras` opens its own lazy, persistent `@modelcontextprotocol/client@2.2.0` connections for servers explicitly declared in its plugin config, registering seven meta-tools when at least one server is configured.
+Because DSH's built-in MCP manager does not publish a shared client service or transport config, `dsh-mcp-extras` opens its own lazy, persistent `@modelcontextprotocol/client@2.2.0` connections for servers explicitly declared in its plugin config, registering seven meta-tools when at least one server is configured. Since `0.2.0`, it also provides a shared `ctx.mcpManager` OAuth and `${credential:REF}` authentication bridge (`src/shared-auth.js`) to reuse host-managed tokens without duplicating plaintext secrets.
 
 ## Quick Start
 

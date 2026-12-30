@@ -6,10 +6,10 @@
 
 [简体中文](README.md) · [English](README-en.md)
 
-**DSH plugin: MCP prompt templates and resource subscriptions over an independent MCP client connection.**
+**DSH plugin: MCP prompt templates, live resource subscriptions, and shared `ctx.mcpManager` OAuth / `${credential:REF}` auth bridging over an independent MCP client connection.**
 
 <!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
+> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · License `Apache-2.0`
 <!-- /automd:compat -->
 
 > Community plugin maintained by PerryLink (not affiliated with DeepSeek).

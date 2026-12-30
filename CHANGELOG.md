@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## 0.2.0 - 2026-12-31
+
+- Feature: add `src/shared-auth.js` shared `ctx.mcpManager` OAuth & `${credential:REF}` authentication bridge so configured servers can reuse host-managed tokens without duplicating plaintext secrets.
+- Compatibility: align Node engine baseline to `^24.22.3 || >=26.13.1` across metadata and documentation.
+
 ## 0.1.6 - 2026-12-27
 
 - Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.

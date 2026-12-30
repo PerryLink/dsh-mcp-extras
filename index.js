@@ -18,9 +18,11 @@
 import { resolveConfig, serverNames } from './src/config.js'
 import { McpExtrasHub } from './src/hub.js'
 import { createToolDefinitions } from './src/tools.js'
+import { discoverSharedManagerServers, resolveSharedManagerAuth } from './src/shared-auth.js'
 import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'mcp-extras'
+export { discoverSharedManagerServers, resolveSharedManagerAuth }
 
 /** The tool registry is the only required service. */
 export const inject = ['tools']

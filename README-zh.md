@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的独立 MCP 扩展客户端插件——通过 stdio 与 Streamable HTTP 补齐 MCP Prompt 模板与资源订阅实时刷新能力。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · `@modelcontextprotocol/client@2.2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · `@modelcontextprotocol/client@2.2.0`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -18,7 +18,7 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 
 `dsh-mcp-extras` 是面向 DeepSeek Harness（DSH）0.3.x 的外部插件，用于补足 DSH 内置 MCP 客户端明确不支持的 **MCP prompt templates**（`prompts/list`、`prompts/get`）与 **resource subscriptions**（`resources/subscribe`、`notifications/resources/updated` 缓存刷新、`resources/unsubscribe`）。
 
-由于 DSH 内置 MCP 管理器不对外暴露共享连接或传输配置，本插件基于官方 SDK `@modelcontextprotocol/client@2.2.0` 为配置文件中显式声明的 server 建立惰性、持久的独立连接，并在配置了至少一个 server 时注册 7 个元工具。
+由于 DSH 内置 MCP 管理器不对外暴露共享连接或传输配置，本插件基于官方 SDK `@modelcontextprotocol/client@2.2.0` 为配置文件中显式声明的 server 建立惰性、持久的独立连接，并在配置了至少一个 server 时注册 7 个元工具。自 `0.2.0` 起新增共享 `ctx.mcpManager` OAuth 与 `${credential:REF}` 鉴权桥接（`src/shared-auth.js`），可复用宿主托管凭据而无需重复填写明文密钥。
 
 ## 快速上手
 
