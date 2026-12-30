@@ -18,6 +18,7 @@
 import { resolveConfig, serverNames } from './src/config.js'
 import { McpExtrasHub } from './src/hub.js'
 import { createToolDefinitions } from './src/tools.js'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'mcp-extras'
 
@@ -68,7 +69,7 @@ function registerPromptSection(ctx, config, logger) {
   if (typeof ctx.inject === 'function') {
     try {
       ctx.inject(['systemPrompt'], (inner) => {
-        if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted || inner?.fiber?.isDisposed || inner?.fiber?.signal?.aborted) return
+        if (!isFiberLive(ctx) || !isFiberLive(inner)) return
         attach(inner)
       })
     } catch (error) {
@@ -85,7 +86,7 @@ function registerPromptSection(ctx, config, logger) {
  * @param {unknown} rawConfig
  */
 export function apply(ctx, rawConfig) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const config = resolveConfig(rawConfig)
   const logger = createLogger(ctx)
 

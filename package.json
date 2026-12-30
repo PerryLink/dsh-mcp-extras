@@ -70,5 +70,8 @@
     "resources",
     "subscriptions",
     "perrylink"
-  ]
+  ],
+  "peerDependencies": {
+    "@perrylink/dsh-core": "^0.1.0"
+  }
 }
