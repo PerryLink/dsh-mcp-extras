@@ -14,8 +14,15 @@ export function clipText(text, limit) {
   if (value.length <= limit) return { text: value, truncated: false, originalLength: value.length }
   const marker = `\n[... truncated ${value.length - limit} characters; original length ${value.length} ...]`
   if (limit <= marker.length) return { text: marker, truncated: true, originalLength: value.length }
+  let cut = limit - marker.length
+  if (cut > 0) {
+    const lastCode = value.charCodeAt(cut - 1)
+    if (lastCode >= 0xd800 && lastCode <= 0xdbff) {
+      cut -= 1
+    }
+  }
   return {
-    text: `${value.slice(0, limit - marker.length)}${marker}`,
+    text: `${value.slice(0, cut)}${marker}`,
     truncated: true,
     originalLength: value.length,
   }

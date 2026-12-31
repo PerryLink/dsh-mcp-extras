@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## 0.2.1 - 2026-12-31
+
+- Fix: ship `@perrylink/dsh-core` as a runtime dependency, refresh `package-lock.json` so `npm ci --ignore-scripts` succeeds on the release runner, and make `clipText` truncation surrogate-safe.
+
 ## 0.2.0 - 2026-12-31
 
 - Feature: add `src/shared-auth.js` shared `ctx.mcpManager` OAuth & `${credential:REF}` authentication bridge so configured servers can reuse host-managed tokens without duplicating plaintext secrets.
