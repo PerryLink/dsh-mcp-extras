@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## 0.2.2 - 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## 0.2.1 - 2026-12-31
 
 - Fix: ship `@perrylink/dsh-core` as a runtime dependency, refresh `package-lock.json` so `npm ci --ignore-scripts` succeeds on the release runner, and make `clipText` truncation surrogate-safe.
