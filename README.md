@@ -1,42 +1,29 @@
+<div align="center">
+
 # dsh-mcp-extras
 
-[![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
+**面向 DeepSeek Harness 的独立 MCP 客户端扩展插件：通过 `stdio` 与 `streamable-http` 提供 MCP 提示词模板与通知驱动的资源订阅缓存刷新。**
 
-English | [简体中文](README-zh.md)
+**简体中文** | [English](README-en.md) | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-**Independent MCP client plugin for DeepSeek Harness — adds MCP prompt templates and live resource subscriptions with cached refresh over stdio and Streamable HTTP.**
+`v0.2.1` · DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · [Apache-2.0](LICENSE) · [市场详情](docs/MARKET-zh.md)
 
-<!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · `@modelcontextprotocol/client@2.2.0`
-<!-- /automd:compat -->
+</div>
 
-<!-- automd:npm-downloads -->
-> npm 累计下载量：**769**（2026-12-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-mcp-extras)；npm 官方口径，含 CI/镜像/爬虫）
-<!-- /automd:npm-downloads -->
+`dsh-mcp-extras`（Cordis 行 ID `perrylink-mcp-extras`）通过独立的 `@modelcontextprotocol/client@2.2.0` 懒加载持久连接，为 DSH 补充内置 MCP 客户端未覆盖的 `prompts/list`、`prompts/get`、`resources/subscribe` 与 `notifications/resources/updated` 缓存刷新能力；未配置 `servers` 时保持静默零注册。
 
+## 快速上手
 
-### Try This First
-
-> List available MCP prompt templates on server `local` with `mcp_prompt_list`, or subscribe to a resource URI with `mcp_resource_subscribe`.
-
-## Overview
-
-`dsh-mcp-extras` is an external DeepSeek Harness (DSH) bundle that brings MCP prompt templates (`prompts/list`, `prompts/get`) and resource subscriptions (`resources/subscribe`, `notifications/resources/updated` cache refresh, `resources/unsubscribe`) to DSH 0.4.x — capabilities that DSH's built-in MCP client intentionally leaves unsupported.
-
-Because DSH's built-in MCP manager does not publish a shared client service or transport config, `dsh-mcp-extras` opens its own lazy, persistent `@modelcontextprotocol/client@2.2.0` connections for servers explicitly declared in its plugin config, registering seven meta-tools when at least one server is configured. Since `0.2.0`, it also provides a shared `ctx.mcpManager` OAuth and `${credential:REF}` authentication bridge (`src/shared-auth.js`) to reuse host-managed tokens without duplicating plaintext secrets.
-
-## Quick Start
-
-Install the plugin into your DSH profile:
+1. 在 DSH 工作区安装插件：
 
 ```bash
-dsh plugin --profile <profile> add dsh-mcp-extras
+dsh plugin --profile <name> add dsh-mcp-extras
 ```
 
-Declare one or more MCP servers under `id: mcp-extras` in your profile's `cordis.patch.yml` (full schema in [docs/configuration.md](docs/configuration.md)):
+2. 在 profile 的 `cordis.patch.yml` 中配置至少一个 MCP 服务器（完整 schema 见 [docs/configuration.md](docs/configuration.md)）：
 
 ```yaml
-- id: mcp-extras
+- id: perrylink-mcp-extras
   config:
     servers:
       local:
@@ -45,94 +32,59 @@ Declare one or more MCP servers under `id: mcp-extras` in your profile's `cordis
         args: ['/abs/path/to/your-mcp-server.mjs']
 ```
 
-When `servers` is empty (`{}`), the plugin remains idle and registers zero tools or prompt sections.
+3. 装完并配置后第一句试试：
 
-**First-run chat prompt (after configuring a server):** *"List available MCP prompt templates on server `local` with `mcp_prompt_list`, or subscribe to a resource URI with `mcp_resource_subscribe`."*
+> 用 `mcp_prompt_list` 列出服务器 `local` 可用的 MCP 提示词模板，或用 `mcp_resource_subscribe` 订阅一个资源 URI。
 
-## Core Capabilities
+## 核心能力
 
-- **MCP prompt templates**: Lists paginated prompt templates (`mcp_prompt_list`) and renders prompt messages with arguments (`mcp_prompt_get`, describing binary blobs without inlining base64).
-- **Live resource subscriptions**: Subscribes to server resources (`mcp_resource_subscribe`), captures an initial snapshot, refreshes the cache on `notifications/resources/updated` with overlapping-notification coalescing, and freezes retired snapshots on `mcp_resource_unsubscribe`.
-- **Dual read modes (`live` vs `cache`)**: `mcp_resource_read` supports fresh `live` fetches as well as fast `cache` reads of active or retired subscription snapshots.
-- **Lazy persistent connections & stdio/HTTP transports**: Connects on first tool call and supports both `stdio` subprocesses and `streamable-http` endpoints.
-- **Strict config validation & fail-fast errors**: Rejects unknown fields, malformed headers, credentials embedded in URLs, and non-loopback plaintext HTTP unless `allowInsecureHttp: true` is explicitly set.
+- **MCP 提示词模板**：分页列出模板（`mcp_prompt_list`）并带参渲染消息（`mcp_prompt_get`，二进制内容仅描述摘要不内联 base64）。
+- **实时资源订阅与缓存合并**：`mcp_resource_subscribe` 建立初始快照，收到 `notifications/resources/updated` 时合并重叠通知并刷新缓存，`mcp_resource_unsubscribe` 冻结已退役快照。
+- **双模式读取（`live` / `cache`）**：`mcp_resource_read` 支持实时拉取或快速读取活跃/已退役订阅缓存快照。
+- **懒加载连接与严格配置校验**：首次调用时建连，支持 `stdio` 与 `streamable-http`，拒绝未知字段、URL 内嵌凭据与非回环明文 HTTP（除非显式开启 `allowInsecureHttp: true`）。
 
-## How It Works
+## 命令、工具与界面
 
-1. **Idle or Active Registration**: If `config.servers` is non-empty, the plugin registers seven tools into `ctx.tools` and an optional `## MCP extras servers` system-prompt section (order `3100`).
-2. **Lazy Connection & Capability Check**: The first call targeting a server negotiates MCP (`initialize`, legacy `2025-11-25`) and validates server capabilities (`prompts`, `resources`, `resources.subscribe`) before sending requests.
-3. **Notification-Driven Cache Refresh**: Active subscriptions listen for `notifications/resources/updated`, re-read via `cacheMode: 'refresh'`, coalesce overlapping notifications, and mark subscriptions `stale` if the connection drops unexpectedly.
+`config.servers` 非空时注册 7 个工具，无独立 Web UI 或斜杠命令：
 
-## Commands, Tools & UI
-
-`dsh-mcp-extras` registers seven agent-callable tools (no standalone Web UI or slash commands):
-
-| Tool | Key Parameters | Purpose |
+| 工具名 | 关键参数 | 用途 |
 | --- | --- | --- |
-| `mcp_extras_servers` | — | List configured servers, connection status, capabilities, and subscription counts without connecting |
-| `mcp_prompt_list` | `server?`, `cursor?` | List MCP prompt templates (auto-paginated unless `cursor` is specified) |
-| `mcp_prompt_get` | `server?`, `name`, `arguments?` | Fetch and render a named prompt template with arguments |
-| `mcp_resource_list` | `server?`, `kind?`, `cursor?` | List resources or URI templates (`kind: "templates"`) |
-| `mcp_resource_read` | `server?`, `uri`, `source?` | Read a resource (`source: "live"` default, or `"cache"` for subscription snapshots) |
-| `mcp_resource_subscribe` | `server?`, `uri` | Subscribe to a resource and populate its initial cached snapshot |
-| `mcp_resource_unsubscribe` | `server?`, `uri` | Unsubscribe and freeze the last snapshot as retired |
+| `mcp_extras_servers` | — | 列出已配置服务器、连接状态、能力与订阅计数（不建连） |
+| `mcp_prompt_list` | `server?`, `cursor?` | 列出 MCP 提示词模板 |
+| `mcp_prompt_get` | `server?`, `name`, `arguments?` | 拉取并渲染指定提示词模板 |
+| `mcp_resource_list` | `server?`, `kind?`, `cursor?` | 列出资源或 URI 模板（`kind: "templates"`） |
+| `mcp_resource_read` | `server?`, `uri`, `source?` | 读取资源（默认 `live`，或读取订阅快照 `cache`） |
+| `mcp_resource_subscribe` | `server?`, `uri` | 订阅资源并初始化缓存快照 |
+| `mcp_resource_unsubscribe` | `server?`, `uri` | 取消订阅并将末次快照冻结为已退役 |
 
-See [docs/configuration.md](docs/configuration.md) for complete schemas and limits.
+## 配置
 
-## Configuration
+所有全局预算与传输项在 `cordis.patch.yml` 的 `perrylink-mcp-extras` 节点下配置（详见 [docs/configuration.md](docs/configuration.md)）：
 
-All global budgets and server transports are configured under `id: mcp-extras` in `cordis.patch.yml` (note that Cordis patch overrides replace the entire `config` object). Full defaults and examples are in [docs/configuration.md](docs/configuration.md):
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `servers` | `{}` | 命名 MCP 服务器映射表（`stdio` 或 `streamable-http`） |
+| `connectTimeoutMs` | `15000` | 建立 MCP 连接的超时时间（毫秒） |
+| `requestTimeoutMs` | `30000` | 单次 MCP 请求超时时间（毫秒） |
+| `closeTimeoutMs` | `5000` | 关闭连接超时时间（毫秒） |
+| `maxResultChars` | `30000` | 工具返回文本的最大字符数预算 |
+| `maxSubscriptions` | `16` | 并发活跃资源订阅上限 |
+| `maxListPages` | `16` | 自动分页拉取的最大页数 |
+| `maxResponseBytes` | `8388608` | 单次 HTTP 响应体最大字节数（8 MiB） |
+| `allowInsecureHttp` | `false` | 是否允许非回环地址的明文 HTTP 端点 |
+| `promptSection` | `true` | 是否向系统提示注入 `## MCP extras servers` 说明块 |
 
-- `servers` (`{}`): Named server map (`stdio` or `streamable-http`).
-- Timeouts & budgets: `connectTimeoutMs` (`15000`), `requestTimeoutMs` (`30000`), `closeTimeoutMs` (`5000`), `maxResultChars` (`30000`), `maxSubscriptions` (`16`), `maxListPages` (`16`), `maxResponseBytes` (`8388608`).
-- Security & prompt: `allowInsecureHttp` (`false`), `promptSection` (`true`).
+## 安全边界与兼容性
 
-## Security Boundaries, Permissions & Known Limitations
+- **独立连接与环境清洗**：不共享 DSH 内置 MCP 连接；`stdio` 子进程以当前系统用户权限运行，默认清洗含 `KEY/PASSWORD/SECRET/TOKEN` 或 `DSH_` 前缀的父环境变量后再合并显式 `env`。
+- **HTTP 防护与断连语义**：默认仅允许 HTTPS 与回环 HTTP，拒绝 URL 内嵌凭据与 3xx 重定向；连接意外断开时将订阅标为 `stale` 且不自动重连。
+- **兼容版本**：DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）；Node.js `^24.22.3 || >=26.13.1`；运行时依赖 `@modelcontextprotocol/client@2.2.0`（插件家族见 [docs/family.md](docs/family.md)）。
 
-- **Independent connections**: Does not share DSH's built-in MCP connections, OAuth flows, or `${credential:REF}` templates; declaring the same server in both places opens a second connection.
-- **Unsandboxed stdio subprocesses**: `stdio` commands run with the current OS user's permissions. Parent environment variables matching `/KEY|PASSWORD|SECRET|TOKEN/i` or starting with `DSH_` are scrubbed before merging explicit `env`.
-- **HTTP transport guards**: Permits `https://` and loopback `http://` by default, rejects URL-embedded credentials and 3xx redirects, and enforces `maxResponseBytes`.
-- **Verification boundary**: 28/28 tests pass across unit, stdio mock, Streamable HTTP mock, and real DSH `0.4.0-rc.1` `ToolRuntime` integration; third-party production MCP servers, live Web GUI installation, OAuth, and `list_changed` notifications are outside the verified scope.
-
-## Compatibility
-
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (compatible with `0.4.1-alpha.1` PTC default mode)
-- **Node.js**: `^24.22.3 || >=26.13.1`
-- **Runtime dependency**: `@modelcontextprotocol/client@2.2.0`
-
-## Extensions & Advanced Usage
-
-- **Secret injection via Cordis Loader**: Avoid plaintext tokens in `cordis.patch.yml` by using `!!js process.env.MY_TOKEN` in `env` or `headers`; diagnostic messages automatically redact configured secrets (length `>= 4`).
-- **Scoping tools per agent**: Use DSH's `tools.restrict()` if you only want specific agents to access `mcp_prompt_*` or `mcp_resource_*` tools.
-
-## FAQ
-
-**Does `dsh-mcp-extras` replace DSH's built-in MCP client?**
-No. Continue using DSH's built-in MCP client for server tools and standard resource reads; add a server to `dsh-mcp-extras` only when you need MCP prompt templates or resource subscriptions.
-
-**What happens if a server disconnects while a resource is subscribed?**
-Active subscriptions for that server are marked `stale` and moved to retired without automatic reconnect. The next tool call reconnects, and you can inspect the last cached snapshot via `source: "cache"`.
-
-**Why are no tools registered right after installing the plugin?**
-By default `servers` is `{}` so the plugin stays idle until you declare at least one server in `cordis.patch.yml`.
-
-## Ecosystem & Interoperability
-
-`dsh-mcp-extras` is part of the PerryLink DeepSeek Harness plugin family and complements `dsh-mcp-panel` and DSH's built-in MCP services. See [docs/family.md](docs/family.md) for the complete PerryLink plugin catalog.
-
-## Development & License
+## 开发与许可证
 
 ```bash
-npm install
-npm test
-npm run demo
+pnpm install
+pnpm run check
 ```
 
-Licensed under the [Apache-2.0](LICENSE) License.
-
-<!-- automd:footer -->
-
-### 从 DSH Desktop 市场安装
-
-所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
-<!-- /automd:footer -->
+基于 [Apache-2.0](LICENSE) 许可证发布。市场详情见 [docs/MARKET-zh.md](docs/MARKET-zh.md) 与 [docs/MARKET-en.md](docs/MARKET-en.md)。

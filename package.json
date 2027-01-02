@@ -22,11 +22,20 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
-    "README-zh.md",
+    "README-en.md",
+    "README-zh-TW.md",
+    "README-ja.md",
+    "README-ko.md",
+    "README-hi.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-fr.md",
+    "README-de.md",
+    "README-ru.md",
+    "!README-zh.md",
     "docs/*.md",
     "LICENSE",
-    "evidence",
-    "README-en.md"
+    "evidence"
   ],
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
@@ -42,7 +51,9 @@
     "test:e2e": "node --test test/e2e.test.mjs",
     "test:http": "node --test test/http-e2e.test.mjs",
     "test:dsh": "node --test test/dsh-runtime.test.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
+    "check": "pnpm test && pnpm run check:readmes"
   },
   "dsh": {
     "manifestVersion": 1,
